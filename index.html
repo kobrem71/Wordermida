@@ -109,8 +109,9 @@
   .hookchip {
     background: linear-gradient(160deg, #7fe0b0, var(--ok) 60%, #4bbd8a);
     color: #0f2c22; border-bottom: 2px solid #3aa576;
-    border-radius: 5px; padding: 2px 7px;
-    font-family: Georgia, serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.05em;
+    border-radius: 6px; padding: 4px 5px;
+    font-family: Georgia, serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.06em;
+    text-align: center;
   }
   .hchips .none { font-size: 0.7rem; opacity: 0.4; font-style: italic; }
 
@@ -314,6 +315,7 @@
     var c = document.createElement('span');
     c.className = 'hookchip';
     c.textContent = text;
+    c.style.minWidth = (text.length * 1.2) + 'em';  // równa szerokość niezależnie od litery
     return c;
   }
 
