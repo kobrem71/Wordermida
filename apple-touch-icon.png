@@ -1,0 +1,39 @@
+# OSPS52 — Sprawdź słowo (PWA)
+
+Instalowalna wersja sprawdzarki słów OSPS52. Działa w pełni **offline** — słownik jest
+wbudowany w `index.html`. Po zainstalowaniu na telefonie dostajesz własną ikonę i tryb
+pełnoekranowy (bez paska przeglądarki).
+
+## Zawartość
+
+- `index.html` — aplikacja + wbudowany słownik OSPS52 (gzip+base64)
+- `manifest.webmanifest` — metadane aplikacji (nazwa, ikony, kolory, tryb standalone)
+- `service-worker.js` — zapisuje aplikację w pamięci, żeby działała offline
+- `icons/` — ikony aplikacji (192, 512, maskable, apple-touch, favicon)
+
+## Publikacja na GitHub Pages
+
+1. Utwórz repozytorium (np. `osps52`) i wgraj **całą zawartość tego folderu** do jego korzenia.
+2. W repo: **Settings → Pages → Build and deployment → Source: „Deploy from a branch"**,
+   branch `main`, folder `/ (root)`, zapisz.
+3. Po chwili dostaniesz adres typu `https://twoj-login.github.io/osps52/`.
+
+> PWA wymaga HTTPS. GitHub Pages daje HTTPS automatycznie. Z pliku `file://` instalacja
+> **nie** zadziała — musi być hostowane.
+
+## Instalacja na telefonie
+
+**Android (Chrome):** otwórz adres → menu (⋮) → „Zainstaluj aplikację" / „Dodaj do ekranu
+głównego". Pojawi się ikona OSPS52, aplikacja odpali się na pełnym ekranie i będzie działać bez internetu.
+
+**iPhone (Safari):** otwórz adres → przycisk Udostępnij → „Do ekranu początkowego".
+
+## Aktualizacja aplikacji
+
+Gdy zmienisz `index.html` (np. nowy słownik), **zmień numer** w `service-worker.js`:
+
+```js
+const CACHE_VERSION = 'osps52-v2';   // było 'osps52-v1'
+```
+
+Bez tego zainstalowani użytkownicy zobaczą starą wersję z pamięci podręcznej.
