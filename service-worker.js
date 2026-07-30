@@ -1,7 +1,7 @@
 /* OSPS52 — service worker
    Bump CACHE_VERSION whenever you change index.html (or any cached asset)
    so returning users get the update instead of a stale copy. */
-const CACHE_VERSION = 'osps52-v3';
+const CACHE_VERSION = 'osps52-v4';
 
 const ASSETS = [
   './',

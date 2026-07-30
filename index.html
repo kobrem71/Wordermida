@@ -332,12 +332,17 @@
     }
   }
 
+  // myślnik pokazujący kierunek: lewe "LI-", prawe "-ZA"
+  function decorate(items, side) {
+    return items.map(function (s) { return side === 'L' ? s + '-' : '-' + s; });
+  }
+
   function renderHooks(raw) {
     hooksPanel.style.display = 'block';
     // 1 litera liczy się natychmiast
     if (hookLen === 1) {
-      fillHooks(leftEl, extensions(raw, 1, 'L'));
-      fillHooks(rightEl, extensions(raw, 1, 'R'));
+      fillHooks(leftEl, decorate(extensions(raw, 1, 'L'), 'L'));
+      fillHooks(rightEl, decorate(extensions(raw, 1, 'R'), 'R'));
       return;
     }
     // 2–3 litery: pokaż panel od razu, policz tuż po odrysowaniu (płynność)
@@ -347,8 +352,8 @@
     clearTimeout(hookTimer);
     hookTimer = setTimeout(function () {
       if (wordInput.value.trim().toUpperCase() !== w || hookLen !== len) return;
-      fillHooks(leftEl, extensions(w, len, 'L'));
-      fillHooks(rightEl, extensions(w, len, 'R'));
+      fillHooks(leftEl, decorate(extensions(w, len, 'L'), 'L'));
+      fillHooks(rightEl, decorate(extensions(w, len, 'R'), 'R'));
     }, 0);
   }
 
