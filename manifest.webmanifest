@@ -1,7 +1,7 @@
 {
-  "name": "OSPS52 — Sprawdź słowo",
-  "short_name": "OSPS52",
-  "description": "Sprawdzarka słów OSPS52 dla scrabblistów — działa offline. Polska Federacja Scrabble.",
+  "name": "OSPS53 — Sprawdź słowo",
+  "short_name": "OSPS53",
+  "description": "Sprawdzarka słów OSPS53 dla scrabblistów — działa offline. Polska Federacja Scrabble.",
   "lang": "pl",
   "dir": "ltr",
   "start_url": "./index.html",
