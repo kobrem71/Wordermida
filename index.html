@@ -105,7 +105,7 @@
     opacity: 0.6; margin-bottom: 6px; font-weight: 400;
   }
   .hchips { display: flex; flex-wrap: wrap; gap: 4px; max-height: 150px; overflow-y: auto; }
-  .hookside.left .hchips { justify-content: flex-end; }
+  .hookside.left .hchips { justify-content: flex-start; }
   .hookchip {
     background: linear-gradient(160deg, #7fe0b0, var(--ok) 60%, #4bbd8a);
     color: #0f2c22; border-bottom: 2px solid #3aa576;
@@ -152,6 +152,27 @@
   .chips .none { font-size: 0.7rem; opacity: 0.5; font-style: italic; padding: 2px 0; }
   .more { font-size: 0.65rem; opacity: 0.6; align-self: center; }
 
+  /* sekcja: wszystkie możliwe słowa (podanagramy) wg długości */
+  #subwords .lenrows { display: block; }
+  .lenrow { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 5px; }
+  .lenbadge {
+    flex: 0 0 auto; min-width: 1.5em; text-align: center;
+    font-family: Georgia, serif; font-weight: 700; font-size: 0.8rem;
+    color: var(--ink); background: linear-gradient(160deg, #f8ecd2, var(--tile) 55%, #e2ceA0);
+    border-radius: 5px; padding: 2px 5px; line-height: 1.3;
+  }
+  .lenchips {
+    flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px;
+    max-height: 90px; overflow-y: auto;
+  }
+  .lenchips .dash { opacity: 0.4; font-style: italic; font-size: 0.82rem; letter-spacing: 0.15em; }
+
+  /* kafelki wieloznaczników X (samogłoska) i V (spółgłoska) */
+  .tile.wildv { background: linear-gradient(160deg, #bfe4f6, var(--blank) 60%, #4e9fd0); color: #0b2838; border-bottom-color: #3f86b4; }
+  .tile.wildc { background: linear-gradient(160deg, #7fe0b0, var(--ok) 60%, #4bbd8a); color: #0f2c22; border-bottom-color: #3aa576; }
+
+  #verdict.info .big { color: var(--tile); }
+
   footer { padding-top: 10px; font-size: 0.55rem; opacity: 0.45; text-align: center; line-height: 1.5; }
 
   /* --- nawigacja SPRAWDŹ / TRENUJ --- */
@@ -175,6 +196,55 @@
     border: 2px solid var(--tile-edge); border-radius: 8px; padding: 6px 8px;
     font-family: Georgia, serif; font-size: 0.9rem;
   }
+  .trainbar .tlbl { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; min-width: 68px; }
+  .lenbtns { display: flex; gap: 5px; flex: 1; }
+  .lenbtn {
+    flex: 1; min-width: 0; padding: 7px 0; border: none; cursor: pointer; border-radius: 7px;
+    background: rgba(0,0,0,0.28); color: rgba(247,241,227,0.5);
+    font-family: Georgia, serif; font-weight: 700; font-size: 0.95rem; line-height: 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lenbtn.active {
+    background: linear-gradient(160deg, #f8ecd2, var(--tile) 55%, #e2ceA0);
+    color: var(--ink); border-bottom: 2px solid var(--tile-edge);
+  }
+  .toggle {
+    flex: 0 0 auto; padding: 7px 12px; border: none; cursor: pointer; border-radius: 7px;
+    background: rgba(0,0,0,0.28); color: rgba(247,241,227,0.6);
+    font-family: Georgia, serif; font-weight: 700; font-size: 0.78rem; line-height: 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .toggle.active {
+    background: linear-gradient(160deg, #bfe4f6, var(--blank) 60%, #4e9fd0);
+    color: #0b2838; border-bottom: 2px solid #3f86b4;
+  }
+  .tile.blanktile { background: #e7e2d6; color: #9a948a; border-bottom-color: #c3bcaa; font-style: italic; }
+
+  #useSlider {
+    flex: 1; min-width: 0; height: 22px; -webkit-appearance: none; appearance: none;
+    background: transparent; cursor: pointer;
+  }
+  #useSlider::-webkit-slider-runnable-track {
+    height: 6px; border-radius: 4px;
+    background: linear-gradient(90deg, var(--tile) 0%, var(--ok) 100%);
+    opacity: 0.85;
+  }
+  #useSlider::-moz-range-track { height: 6px; border-radius: 4px; background: linear-gradient(90deg, var(--tile), var(--ok)); }
+  #useSlider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; margin-top: -7px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: linear-gradient(160deg, #f8ecd2, var(--tile) 60%, #e2ceA0);
+    border: 1px solid var(--tile-edge); box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  #useSlider::-moz-range-thumb {
+    width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--tile-edge);
+    background: linear-gradient(160deg, #f8ecd2, var(--tile) 60%, #e2ceA0);
+  }
+  .useval {
+    flex: 0 0 auto; min-width: 2.4em; text-align: right;
+    font-family: Georgia, serif; font-weight: 700; font-size: 0.9rem; color: var(--tile);
+  }
+
   #rack { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; margin: 14px 0 10px; min-height: 46px; }
   #guess {
     width: 100%; font-size: 1.15rem; padding: 9px 14px; border-radius: 9px;
@@ -263,6 +333,11 @@
       <h2><b>Anagramy z blankiem</b> · +1 litera (<span style="color:var(--blank)">kolor</span>)</h2>
       <div class="chips"></div>
     </div>
+
+    <div class="anagsec" id="subwords" style="display:none">
+      <h2><b>Wszystkie możliwe słowa</b> · z tych liter</h2>
+      <div class="lenrows"></div>
+    </div>
   </div>
   <div id="trainer">
     <div class="trainbar">
@@ -273,8 +348,20 @@
       </select>
     </div>
     <div class="trainbar">
-      <label for="lenSel">Długość</label>
-      <select id="lenSel"><option value="">losowo</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+      <span class="tlbl">Długość</span>
+      <div class="lenbtns" id="lenBtns">
+        <button type="button" class="lenbtn active" data-l="4">4</button>
+        <button type="button" class="lenbtn active" data-l="5">5</button>
+        <button type="button" class="lenbtn active" data-l="6">6</button>
+        <button type="button" class="lenbtn active" data-l="7">7</button>
+        <button type="button" class="lenbtn active" data-l="8">8</button>
+      </div>
+      <button type="button" id="blankBtn" class="toggle">+ blank</button>
+    </div>
+    <div class="trainbar">
+      <span class="tlbl">Używalność ≥</span>
+      <input type="range" id="useSlider" min="0" max="100" value="0" step="1" aria-label="Minimalna używalność">
+      <span id="useVal" class="useval">0</span>
     </div>
     <div id="rack"></div>
     <input id="guess" type="text" autocomplete="off" spellcheck="false"
@@ -9716,9 +9803,21 @@ ZYPRAZYDON
                  'Ł','M','N','Ń','O','Ó','P','R','S','Ś','T','U','W','Y','Z','Ź','Ż'];
   var MAX_CHIPS = 120;
 
+  // wieloznaczniki: X = dowolna samogłoska, V = dowolna spółgłoska (z polskimi znakami)
+  var VOWELS = ['A','Ą','E','Ę','I','O','Ó','U','Y'];
+  var CONSON = LETTERS.filter(function (c) { return VOWELS.indexOf(c) === -1; });
+  var IDX = {};
+  for (var _li = 0; _li < LETTERS.length; _li++) IDX[LETTERS[_li]] = _li;
+
   var ANAG = null; // Map: posortowane litery -> "SŁOWO,SŁOWO,..."
-  var ALLWORDS = [], UPD53 = [], byLen = {};
+  var USE = null;            // Uint8Array używalności (0–100, 255 = brak), dopasowana do ALLWORDS
+  var USEMAP = new Map();    // słowo (4–8 liter) -> używalność 0–100
+  var ALLWORDS = [], UPD53 = [], byLen = {}, byLenUpd = {};
   var curLetters = [], curValid = [], curValidSet = new Set(), curFound = new Set(), solved = 0;
+  var selectedLens = new Set([4, 5, 6, 7, 8]); // długości do losowania w trybie TRENUJ
+  var blankMode = false;                       // anagramowanie z blankiem (+1 dowolna litera)
+  var usabilityMin = 0;                        // minimalna używalność bazy (suwak 0–100)
+  var candCache = null;                        // cache puli kandydatów na bazę
 
   var loading = document.getElementById('loading');
   var loadmsg = document.getElementById('loadmsg');
@@ -9730,6 +9829,7 @@ ZYPRAZYDON
   var rightEl = document.getElementById('rightHooks');
   var anagSec = document.getElementById('anagrams');
   var blankSec = document.getElementById('blanks');
+  var subSec = document.getElementById('subwords');
   var hooksPanel = document.getElementById('hooks');
   var segBtns = document.querySelectorAll('.segbtn');
   var nav = document.getElementById('nav');
@@ -9737,7 +9837,8 @@ ZYPRAZYDON
   var tabTrain = document.getElementById('tabTrain');
   var trainer = document.getElementById('trainer');
   var poolSel = document.getElementById('poolSel');
-  var lenSel = document.getElementById('lenSel');
+  var lenBtns = document.getElementById('lenBtns');
+  var blankBtn = document.getElementById('blankBtn');
   var rackEl = document.getElementById('rack');
   var guessEl = document.getElementById('guess');
   var trainVerdict = document.getElementById('trainVerdict');
@@ -9790,6 +9891,24 @@ ZYPRAZYDON
       ALLWORDS = arr.filter(function (w) { return !!w; });
       var up = document.getElementById('upd53data');
       UPD53 = up ? up.textContent.split('\n').filter(function (w) { return !!w; }) : [];
+      // używalność słów (0–100), dopasowana do ALLWORDS; 255 = brak danych.
+      // Dane w osobnym pliku (pobierane i cache'owane offline przez service worker).
+      try {
+        var ures = await fetch('./usability-osps53.b64');
+        if (ures && ures.ok) {
+          var ugz = b64ToBytes((await ures.text()).trim());
+          var ustream = new Blob([ugz]).stream().pipeThrough(new DecompressionStream('gzip'));
+          var ubuf = await new Response(ustream).arrayBuffer();
+          var uarr = new Uint8Array(ubuf);
+          if (uarr.length === ALLWORDS.length) {
+            USE = uarr;
+            for (var ui = 0; ui < ALLWORDS.length; ui++) {
+              var uw = ALLWORDS[ui], ul = uw.length;
+              if (ul >= 4 && ul <= 8) { var uv = USE[ui]; if (uv !== 255) USEMAP.set(uw, uv); }
+            }
+          }
+        }
+      } catch (eu) { USE = null; }
       loading.style.display = 'none';
       checker.style.display = 'flex';
       nav.style.display = 'flex';
@@ -9905,6 +10024,158 @@ ZYPRAZYDON
     container.style.display = 'block';
   }
 
+  // --- wieloznaczniki X/V + „wszystkie możliwe słowa" ---
+
+  // wszystkie multizbiory (kombinacje z powtórzeniami) danego rozmiaru z puli
+  function multisetsOf(pool, size) {
+    var res = [];
+    var n = pool.length;
+    (function rec(start, cur) {
+      if (cur.length === size) { res.push(cur.slice()); return; }
+      for (var i = start; i < n; i++) { cur.push(pool[i]); rec(i, cur); cur.pop(); }
+    })(0, []);
+    return res;
+  }
+
+  // wszystkie różne podmultizbiory posortowanej tablicy liter, pogrupowane wg rozmiaru
+  function subMultisets(sortedArr) {
+    var groups = [];
+    for (var i = 0; i < sortedArr.length;) {
+      var j = i; while (j < sortedArr.length && sortedArr[j] === sortedArr[i]) j++;
+      groups.push([sortedArr[i], j - i]); i = j;
+    }
+    var combos = [[]];
+    for (var g = 0; g < groups.length; g++) {
+      var letter = groups[g][0], cnt = groups[g][1], next = [];
+      for (var c = 0; c < combos.length; c++) {
+        for (var k = 0; k <= cnt; k++) {
+          var base = combos[c].slice();
+          for (var t = 0; t < k; t++) base.push(letter);
+          next.push(base);
+        }
+      }
+      combos = next;
+    }
+    var bySize = {};
+    for (var c2 = 0; c2 < combos.length; c2++) {
+      var s = combos[c2].length;
+      (bySize[s] = bySize[s] || []).push(combos[c2]);
+    }
+    return bySize;
+  }
+
+  // C(n+k-1, k) — liczba multizbiorów rozmiaru k z n elementów (do oceny kosztu)
+  function nMultiset(n, k) {
+    var num = 1, den = 1;
+    for (var i = 0; i < k; i++) { num *= (n + i); den *= (i + 1); }
+    return num / den;
+  }
+
+  function addWords(set, val) {
+    if (!val) return;
+    var ws = val.split(',');
+    for (var k = 0; k < ws.length; k++) set.add(ws[k]);
+  }
+
+  // anagramy przy użyciu wszystkich liter + nX samogłosek + nV spółgłosek (wieloznaczniki)
+  function anagramsWithWild(fixedSorted, nX, nV) {
+    var vMul = multisetsOf(VOWELS, nX), cMul = multisetsOf(CONSON, nV);
+    var set = new Set();
+    for (var vi = 0; vi < vMul.length; vi++)
+      for (var ci = 0; ci < cMul.length; ci++) {
+        var arr = fixedSorted.concat(vMul[vi], cMul[ci]); arr.sort();
+        addWords(set, ANAG.get(arr.join('')));
+      }
+    var out = Array.from(set); out.sort(); return out;
+  }
+
+  // anagramy z blankiem (+1 dowolna litera) przy wieloznacznikach X/V
+  function blanksWithWild(fixedSorted, nX, nV) {
+    var vMul = multisetsOf(VOWELS, nX), cMul = multisetsOf(CONSON, nV);
+    var set = new Set();
+    for (var ei = 0; ei < LETTERS.length; ei++) {
+      var E = LETTERS[ei];
+      for (var vi = 0; vi < vMul.length; vi++)
+        for (var ci = 0; ci < cMul.length; ci++) {
+          var arr = fixedSorted.concat(vMul[vi], cMul[ci]); arr.push(E); arr.sort();
+          addWords(set, ANAG.get(arr.join('')));
+        }
+    }
+    var out = Array.from(set); out.sort(); return out;
+  }
+
+  // wszystkie słowa długości L, które da się ułożyć z liter (podzbiór), z wieloznacznikami
+  function subwordsForLen(fixedBySize, fixedLen, nX, nV, vMulti, cMulti, L) {
+    var set = new Set();
+    var maxF = Math.min(L, fixedLen);
+    for (var f = 0; f <= maxF; f++) {
+      var fc = fixedBySize[f];
+      if (!fc || !fc.length) continue;
+      var rem = L - f;
+      for (var a = 0; a <= nX && a <= rem; a++) {
+        var b = rem - a;
+        if (b < 0 || b > nV) continue;
+        var vm = vMulti[a], cm = cMulti[b];
+        for (var fi = 0; fi < fc.length; fi++)
+          for (var vi = 0; vi < vm.length; vi++)
+            for (var ci = 0; ci < cm.length; ci++) {
+              var arr = fc[fi].concat(vm[vi], cm[ci]); arr.sort();
+              addWords(set, ANAG.get(arr.join('')));
+            }
+      }
+    }
+    return set;
+  }
+
+  function subRowDash(box) {
+    var d = document.createElement('span');
+    d.className = 'dash'; d.textContent = '-----';
+    box.appendChild(d);
+  }
+
+  function renderSubwords(fixedSorted, nX, nV, tooMany) {
+    var container = subSec.querySelector('.lenrows');
+    container.innerHTML = '';
+    if (tooMany) {
+      var note = document.createElement('span');
+      note.className = 'dash';
+      note.textContent = 'za dużo znaków X / V — użyj najwyżej 2–3';
+      container.appendChild(note);
+      subSec.style.display = 'block';
+      return;
+    }
+    var maxLen = fixedSorted.length + nX + nV;
+    var fixedBySize = tooMany ? null : subMultisets(fixedSorted);
+    var vMulti = [], cMulti = [];
+    if (!tooMany) {
+      for (var s = 0; s <= nX; s++) vMulti[s] = multisetsOf(VOWELS, s);
+      for (var s2 = 0; s2 <= nV; s2++) cMulti[s2] = multisetsOf(CONSON, s2);
+    }
+    for (var L = 4; L <= 8; L++) {
+      var row = document.createElement('div'); row.className = 'lenrow';
+      var badge = document.createElement('span'); badge.className = 'lenbadge'; badge.textContent = L;
+      var box = document.createElement('div'); box.className = 'lenchips';
+      row.appendChild(badge); row.appendChild(box);
+      var words = [];
+      if (!tooMany && L <= maxLen) {
+        var set = subwordsForLen(fixedBySize, fixedSorted.length, nX, nV, vMulti, cMulti, L);
+        words = Array.from(set); words.sort();
+      }
+      if (!words.length) {
+        subRowDash(box);
+      } else {
+        var n = Math.min(words.length, MAX_CHIPS);
+        for (var i = 0; i < n; i++) box.appendChild(chip(words[i]));
+        if (words.length > n) {
+          var m = document.createElement('span'); m.className = 'more';
+          m.textContent = '+' + (words.length - n); box.appendChild(m);
+        }
+      }
+      container.appendChild(row);
+    }
+    subSec.style.display = 'block';
+  }
+
   function render() {
     var raw = wordInput.value.trim().toUpperCase();
     tilesEl.innerHTML = '';
@@ -9914,8 +10185,20 @@ ZYPRAZYDON
     verdict.innerHTML = '';
     anagSec.style.display = 'none';
     blankSec.style.display = 'none';
+    subSec.style.display = 'none';
     hooksPanel.style.display = 'none';
     if (!raw || !ANAG) return;
+
+    // podział na litery stałe oraz wieloznaczniki X (samogłoska) / V (spółgłoska)
+    var fixedArr = [], nX = 0, nV = 0;
+    for (var p = 0; p < raw.length; p++) {
+      var cc = raw[p];
+      if (cc === 'X') nX++;
+      else if (cc === 'V') nV++;
+      else if (IDX[cc] !== undefined) fixedArr.push(cc);
+    }
+    var hasWild = (nX + nV) > 0;
+    var fixedSorted = fixedArr.slice().sort();
 
     // rozmiar płytek dopasowany do szerokości ekranu
     var avail = Math.min(window.innerWidth, 460) - 20;
@@ -9926,7 +10209,11 @@ ZYPRAZYDON
       var ch = raw[i];
       var pts = POINTS[ch];
       var t = document.createElement('div');
-      t.className = 'tile' + (pts === undefined ? ' unknown' : '');
+      var cls = 'tile';
+      if (ch === 'X') cls += ' wildv';
+      else if (ch === 'V') cls += ' wildc';
+      else if (pts === undefined) cls += ' unknown';
+      t.className = cls;
       t.textContent = ch;
       if (pts !== undefined) {
         var span = document.createElement('span');
@@ -9943,39 +10230,56 @@ ZYPRAZYDON
       return;
     }
 
-    var inDict = hasWord(raw);
-    if (inDict) {
-      verdict.className = 'ok';
-      verdict.innerHTML = '<span class="big">✔ JEST W SŁOWNIKU</span>';
+    if (hasWild) {
+      verdict.className = 'info';
+      verdict.innerHTML = '<span class="big">WZORZEC</span><span class="sub">X = samogłoska · V = spółgłoska</span>';
     } else {
-      verdict.className = 'bad';
-      verdict.innerHTML = '<span class="big">✘ BRAK W SŁOWNIKU</span>';
+      var inDict = hasWord(raw);
+      if (inDict) {
+        verdict.className = 'ok';
+        verdict.innerHTML = '<span class="big">✔ JEST W SŁOWNIKU</span>';
+      } else {
+        verdict.className = 'bad';
+        verdict.innerHTML = '<span class="big">✘ BRAK W SŁOWNIKU</span>';
+      }
     }
 
-    // przedłużki (1 / 2 / 3 litery — przełącznik nad kolumnami)
-    renderHooks(raw);
+    // przedłużki tylko dla konkretnego słowa (bez wieloznaczników)
+    if (!hasWild) renderHooks(raw);
+
+    // zabezpieczenie kosztu przy wielu wieloznacznikach (najcięższy przypadek: blank)
+    var tooMany = hasWild &&
+      (LETTERS.length * nMultiset(VOWELS.length, nX) * nMultiset(CONSON.length, nV) > 800000);
 
     // anagramy (te same litery)
-    var k = keyOf(raw);
-    var v = ANAG.get(k);
-    var anas = v ? v.split(',').filter(function (w) { return w !== raw; }) : [];
+    var anas;
+    if (hasWild) {
+      anas = tooMany ? [] : anagramsWithWild(fixedSorted, nX, nV);
+    } else {
+      var v = ANAG.get(fixedSorted.join(''));
+      anas = v ? v.split(',').filter(function (w) { return w !== raw; }) : [];
+    }
     fillChips(anagSec, anas, function (w) { return chip(w); });
 
     // anagramy z blankiem: litery słowa + 1 dowolna litera
-    var blanks = [];
-    for (var b = 0; b < LETTERS.length; b++) {
-      var X = LETTERS[b];
-      var v2 = ANAG.get(keyOf(raw + X));
-      if (!v2) continue;
-      var ws = v2.split(',');
-      for (var c = 0; c < ws.length; c++) {
-        blanks.push({ w: ws[c], x: X });
+    if (hasWild) {
+      var bwords = tooMany ? [] : blanksWithWild(fixedSorted, nX, nV);
+      fillChips(blankSec, bwords, function (w) { return chip(w); });
+    } else {
+      var blanks = [];
+      for (var b = 0; b < LETTERS.length; b++) {
+        var XB = LETTERS[b];
+        var v2 = ANAG.get(keyOf(raw + XB));
+        if (!v2) continue;
+        var ws = v2.split(',');
+        for (var c = 0; c < ws.length; c++) blanks.push({ w: ws[c], x: XB });
       }
+      blanks.sort(function (a, b2) { return a.w < b2.w ? -1 : a.w > b2.w ? 1 : 0; });
+      fillChips(blankSec, blanks, function (it) { return chip(it.w, it.w.indexOf(it.x)); });
     }
-    blanks.sort(function (a, b2) { return a.w < b2.w ? -1 : a.w > b2.w ? 1 : 0; });
-    fillChips(blankSec, blanks, function (it) {
-      return chip(it.w, it.w.indexOf(it.x));
-    });
+
+    // wszystkie możliwe słowa 4–8 liter z tych liter
+    renderSubwords(fixedSorted, nX, nV, tooMany);
   }
 
   var timer = null;
@@ -10002,17 +10306,46 @@ ZYPRAZYDON
   // ---------------- TRYB TRENINGU (anagramy) ----------------
   function randInt(n) { return Math.floor(Math.random() * n); }
 
-  function poolArray() {
-    var L = lenSel.value;
-    if (poolSel.value === 'upd53') {
-      return L ? UPD53.filter(function (w) { return w.length === +L; }) : UPD53;
+  function usabilityOf(w) { var u = USEMAP.get(w); return u === undefined ? 0 : u; }
+
+  function buildCandidates() {
+    var src = poolSel.value === 'upd53' ? UPD53 : ALLWORDS;
+    var cache = poolSel.value === 'upd53' ? byLenUpd : byLen;
+    var out = [];
+    selectedLens.forEach(function (L) {
+      if (!cache[L]) cache[L] = src.filter(function (w) { return w.length === L; });
+      var bucket = cache[L];
+      if (usabilityMin <= 0) {
+        for (var i = 0; i < bucket.length; i++) out.push(bucket[i]);
+      } else {
+        for (var j = 0; j < bucket.length; j++) if (usabilityOf(bucket[j]) >= usabilityMin) out.push(bucket[j]);
+      }
+    });
+    return out;
+  }
+
+  function candidates() {
+    if (!candCache) candCache = buildCandidates();
+    return candCache;
+  }
+  function invalidateCandidates() { candCache = null; }
+
+  // zestaw poprawnych odpowiedzi dla bazy: anagramy, a w trybie blanka — anagramy z +1 literą
+  function validFor(base) {
+    if (blankMode) {
+      var set = new Set();
+      for (var i = 0; i < LETTERS.length; i++) {
+        var v = ANAG.get(keyOf(base + LETTERS[i]));
+        if (v) { var ws = v.split(','); for (var j = 0; j < ws.length; j++) set.add(ws[j]); }
+      }
+      var out = Array.from(set); out.sort(); return out;
     }
-    if (!L) return ALLWORDS;
-    if (!byLen[L]) byLen[L] = ALLWORDS.filter(function (w) { return w.length === +L; });
-    return byLen[L];
+    var vv = ANAG.get(keyOf(base));
+    return vv ? vv.split(',') : [base];
   }
 
   function trainTile(ch) {
+    if (ch === '?') { var bt = document.createElement('div'); bt.className = 'tile blanktile'; bt.textContent = '?'; return bt; }
     var pts = POINTS[ch];
     var t = document.createElement('div');
     t.className = 'tile' + (pts === undefined ? ' unknown' : '');
@@ -10043,18 +10376,23 @@ ZYPRAZYDON
 
   function addFound(w) { var c = chip(w); c.className = 'chip hit'; foundEl.appendChild(c); }
 
+  function clearRack(msg) {
+    curLetters = []; curValid = []; curValidSet = new Set(); curFound = new Set();
+    rackEl.innerHTML = ''; foundEl.innerHTML = ''; updProgress();
+    flash(msg, 'warn');
+  }
+
   function newRack() {
-    var pool = poolArray();
-    if (!pool || !pool.length) {
-      curLetters = []; curValid = []; curValidSet = new Set(); curFound = new Set();
-      rackEl.innerHTML = ''; foundEl.innerHTML = ''; updProgress();
-      flash('Brak słów w tym zakresie.', 'warn'); return;
-    }
-    var t = pool[randInt(pool.length)];
-    curLetters = t.split('');
-    var v = ANAG.get(keyOf(t));
-    curValid = v ? v.split(',') : [t];
-    curValidSet = new Set(curValid);
+    if (!selectedLens.size) { clearRack('Zaznacz długość słowa.'); return; }
+    var pool = candidates();
+    if (!pool.length) { clearRack('Brak słów w tym zakresie.'); return; }
+    var base, valid, tries = 0;
+    do { base = pool[randInt(pool.length)]; valid = validFor(base); tries++; } while (valid.length === 0 && tries < 40);
+    if (valid.length === 0) { clearRack('Brak słów w tym zakresie.'); return; }
+    curLetters = base.split('');
+    if (blankMode) curLetters.push('?');
+    curValid = valid;
+    curValidSet = new Set(valid);
     curFound = new Set();
     guessEl.value = '';
     foundEl.innerHTML = '';
@@ -10109,8 +10447,34 @@ ZYPRAZYDON
 
   tabCheck.addEventListener('click', function () { showView('check'); });
   tabTrain.addEventListener('click', function () { showView('train'); });
-  poolSel.addEventListener('change', newRack);
-  lenSel.addEventListener('change', newRack);
+  poolSel.addEventListener('change', function () { invalidateCandidates(); newRack(); });
+
+  // przyciski długości 4–8 (wielokrotny wybór, do odznaczenia)
+  lenBtns.addEventListener('click', function (e) {
+    var b = e.target.closest('.lenbtn'); if (!b) return;
+    var L = parseInt(b.getAttribute('data-l'), 10);
+    if (selectedLens.has(L)) { selectedLens.delete(L); b.classList.remove('active'); }
+    else { selectedLens.add(L); b.classList.add('active'); }
+    invalidateCandidates(); newRack();
+  });
+
+  // tryb anagramowania z blankiem
+  blankBtn.addEventListener('click', function () {
+    blankMode = !blankMode;
+    blankBtn.classList.toggle('active', blankMode);
+    newRack();
+  });
+
+  // suwak minimalnej używalności bazy
+  var useSlider = document.getElementById('useSlider');
+  var useVal = document.getElementById('useVal');
+  useSlider.addEventListener('input', function () { useVal.textContent = this.value; });
+  useSlider.addEventListener('change', function () {
+    usabilityMin = parseInt(this.value, 10) || 0;
+    useVal.textContent = this.value;
+    invalidateCandidates(); newRack();
+  });
+
   shuffleBtn.addEventListener('click', shuffleLetters);
   nextBtn.addEventListener('click', newRack);
   revealBtn.addEventListener('click', reveal);
