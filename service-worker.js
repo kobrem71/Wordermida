@@ -1,11 +1,12 @@
 /* OSPS53 — service worker
    Bump CACHE_VERSION whenever you change index.html (or any cached asset)
    so returning users get the update instead of a stale copy. */
-const CACHE_VERSION = 'osps53-v1';
+const CACHE_VERSION = 'osps53-v3';
 
 const ASSETS = [
   './',
   './index.html',
+  './usability-osps53.b64',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
