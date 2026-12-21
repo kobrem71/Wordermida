@@ -10479,7 +10479,13 @@ ZYPRAZYDON
   nextBtn.addEventListener('click', newRack);
   revealBtn.addEventListener('click', reveal);
   checkBtn.addEventListener('click', checkGuess);
-  guessEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') checkGuess(); });
+  guessEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { checkGuess(); return; }
+    // strzałki ← / → : następne słowo (gdy pole odpowiedzi jest puste)
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && guessEl.value === '') {
+      e.preventDefault(); newRack();
+    }
+  });
 
   init();
 })();
