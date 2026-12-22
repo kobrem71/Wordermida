@@ -21,6 +21,7 @@
     --tile: #f2e3c2; --tile-edge: #cbb387; --ink: #2a2019;
     --ok: #66d19e; --bad: #e6786a; --paper: #f7f1e3;
     --blank: #6db6e8;
+    --card: #0f2b20; --card-edge: rgba(102,209,158,0.14);
     --tw: 38px; /* szerokość płytki, ustawiana z JS */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -97,8 +98,8 @@
   .hookgrid { display: flex; gap: 8px; }
   .hookside {
     flex: 1 1 0; min-width: 0;
-    background: rgba(0,0,0,0.18); border: 1px solid rgba(102,209,158,0.18);
-    border-radius: 9px; padding: 7px 8px;
+    background: var(--card); border: 1px solid var(--card-edge);
+    border-radius: 10px; padding: 7px 8px;
   }
   .hstitle {
     font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
@@ -139,9 +140,13 @@
     opacity: 0.75; margin-bottom: 5px; font-weight: 400;
   }
   .anagsec h2 b { color: var(--tile); font-weight: 700; }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; overflow-y: auto; }
-  #anagrams .chips { max-height: 84px; }
-  #blanks .chips { max-height: 168px; }
+  .chips {
+    display: flex; flex-wrap: wrap; gap: 4px; overflow-y: auto;
+    background: var(--card); border: 1px solid var(--card-edge);
+    border-radius: 10px; padding: 7px 9px;
+  }
+  #anagrams .chips { max-height: 92px; }
+  #blanks .chips { max-height: 160px; }
   .chip {
     background: rgba(0,0,0,0.25); border: 1px solid rgba(242,227,194,0.25);
     border-radius: 5px; padding: 3px 7px;
@@ -152,20 +157,24 @@
   .chips .none { font-size: 0.7rem; opacity: 0.5; font-style: italic; padding: 2px 0; }
   .more { font-size: 0.65rem; opacity: 0.6; align-self: center; }
 
-  /* sekcja: wszystkie możliwe słowa (podanagramy) wg długości */
-  #subwords .lenrows { display: block; }
-  .lenrow { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 5px; }
-  .lenbadge {
-    flex: 0 0 auto; min-width: 1.5em; text-align: center;
-    font-family: Georgia, serif; font-weight: 700; font-size: 0.8rem;
-    color: var(--ink); background: linear-gradient(160deg, #f8ecd2, var(--tile) 55%, #e2ceA0);
-    border-radius: 5px; padding: 2px 5px; line-height: 1.3;
+  /* sekcja: wszystkie możliwe słowa (podanagramy) — jeden wspólny scroll */
+  #subwords .subscroll {
+    max-height: min(46vh, 340px); overflow-y: auto;
+    background: var(--card); border: 1px solid var(--card-edge);
+    border-radius: 10px; padding: 0 9px 6px;
   }
-  .lenchips {
-    flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px;
-    max-height: 90px; overflow-y: auto;
+  .lengroup + .lengroup { border-top: 1px solid rgba(247,241,227,0.06); }
+  .lenhead {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; align-items: baseline; gap: 6px;
+    padding: 7px 0 5px; background: var(--card);
+    font-family: Georgia, serif;
   }
-  .lenchips .dash { opacity: 0.4; font-style: italic; font-size: 0.82rem; letter-spacing: 0.15em; }
+  .lenhead .lh-n { color: var(--tile); font-weight: 700; font-size: 0.86rem; }
+  .lenhead .lh-l { font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; }
+  .lenhead .lh-c { margin-left: auto; font-size: 0.6rem; opacity: 0.45; font-family: Verdana, sans-serif; align-self: center; }
+  .lenwords { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 7px; }
+  .lenwords .dash { opacity: 0.35; font-style: italic; font-size: 0.82rem; letter-spacing: 0.15em; }
 
   /* kafelki wieloznaczników X (samogłoska) i V (spółgłoska) */
   .tile.wildv { background: linear-gradient(160deg, #bfe4f6, var(--blank) 60%, #4e9fd0); color: #0b2838; border-bottom-color: #3f86b4; }
@@ -336,7 +345,7 @@
 
     <div class="anagsec" id="subwords" style="display:none">
       <h2><b>Wszystkie możliwe słowa</b> · z tych liter</h2>
-      <div class="lenrows"></div>
+      <div class="subscroll"></div>
     </div>
   </div>
   <div id="trainer">
@@ -10127,42 +10136,42 @@ ZYPRAZYDON
     return set;
   }
 
-  function subRowDash(box) {
-    var d = document.createElement('span');
-    d.className = 'dash'; d.textContent = '-----';
-    box.appendChild(d);
-  }
-
   function renderSubwords(fixedSorted, nX, nV, tooMany) {
-    var container = subSec.querySelector('.lenrows');
+    var container = subSec.querySelector('.subscroll');
     container.innerHTML = '';
     if (tooMany) {
-      var note = document.createElement('span');
-      note.className = 'dash';
-      note.textContent = 'za dużo znaków X / V — użyj najwyżej 2–3';
+      var note = document.createElement('div');
+      note.className = 'lenwords';
+      note.innerHTML = '<span class="dash">za dużo znaków X / V — użyj najwyżej 2–3</span>';
       container.appendChild(note);
       subSec.style.display = 'block';
       return;
     }
     var maxLen = fixedSorted.length + nX + nV;
-    var fixedBySize = tooMany ? null : subMultisets(fixedSorted);
+    var fixedBySize = subMultisets(fixedSorted);
     var vMulti = [], cMulti = [];
-    if (!tooMany) {
-      for (var s = 0; s <= nX; s++) vMulti[s] = multisetsOf(VOWELS, s);
-      for (var s2 = 0; s2 <= nV; s2++) cMulti[s2] = multisetsOf(CONSON, s2);
-    }
+    for (var s = 0; s <= nX; s++) vMulti[s] = multisetsOf(VOWELS, s);
+    for (var s2 = 0; s2 <= nV; s2++) cMulti[s2] = multisetsOf(CONSON, s2);
     for (var L = 4; L <= 8; L++) {
-      var row = document.createElement('div'); row.className = 'lenrow';
-      var badge = document.createElement('span'); badge.className = 'lenbadge'; badge.textContent = L;
-      var box = document.createElement('div'); box.className = 'lenchips';
-      row.appendChild(badge); row.appendChild(box);
       var words = [];
-      if (!tooMany && L <= maxLen) {
+      if (L <= maxLen) {
         var set = subwordsForLen(fixedBySize, fixedSorted.length, nX, nV, vMulti, cMulti, L);
         words = Array.from(set); words.sort();
       }
+      var group = document.createElement('div'); group.className = 'lengroup';
+      var head = document.createElement('div'); head.className = 'lenhead';
+      var hn = document.createElement('span'); hn.className = 'lh-n'; hn.textContent = L;
+      var hl = document.createElement('span'); hl.className = 'lh-l'; hl.textContent = (L === 4 ? 'litery' : 'liter');
+      head.appendChild(hn); head.appendChild(hl);
+      if (words.length) {
+        var hc = document.createElement('span'); hc.className = 'lh-c'; hc.textContent = words.length;
+        head.appendChild(hc);
+      }
+      group.appendChild(head);
+      var box = document.createElement('div'); box.className = 'lenwords';
       if (!words.length) {
-        subRowDash(box);
+        var d = document.createElement('span'); d.className = 'dash'; d.textContent = '-----';
+        box.appendChild(d);
       } else {
         var n = Math.min(words.length, MAX_CHIPS);
         for (var i = 0; i < n; i++) box.appendChild(chip(words[i]));
@@ -10171,7 +10180,8 @@ ZYPRAZYDON
           m.textContent = '+' + (words.length - n); box.appendChild(m);
         }
       }
-      container.appendChild(row);
+      group.appendChild(box);
+      container.appendChild(group);
     }
     subSec.style.display = 'block';
   }
